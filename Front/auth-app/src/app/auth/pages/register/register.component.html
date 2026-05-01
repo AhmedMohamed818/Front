@@ -1,0 +1,106 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+<div class="container">
+
+  
+  <div class="header">
+    <img src="rokie.png" class="logo">
+    <span class="lang" (click)="langService.toggle()">
+      {{ langService.isArabic() ? 'English' : 'العربية' }}
+    </span>
+  </div>
+
+  <div class="card">
+
+
+    <label>
+      {{ langService.isArabic() ? 'اسم الشركة (إنجليزي)' : 'Company Name (EN)' }}
+    </label>
+    <input type="text" formControlName="nameEn">
+    <small *ngIf="form.get('nameEn')?.touched && form.get('nameEn')?.invalid">
+      {{ langService.isArabic() ? 'مطلوب' : 'Required' }}
+    </small>
+
+
+    <label>
+      {{ langService.isArabic() ? 'اسم الشركة (عربي)' : 'Company Name (AR)' }}
+    </label>
+    <input type="text" formControlName="nameAr">
+    <small *ngIf="form.get('nameAr')?.touched && form.get('nameAr')?.invalid">
+      {{ langService.isArabic() ? 'مطلوب' : 'Required' }}
+    </small>
+
+    
+    <label>
+      {{ langService.isArabic() ? 'البريد الإلكتروني' : 'Email' }}
+    </label>
+    <input type="email" formControlName="email">
+    <small *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+      {{ langService.isArabic() ? 'بريد غير صحيح' : 'Invalid Email' }}
+    </small>
+
+    
+    <label>
+      {{ langService.isArabic() ? 'رقم الهاتف' : 'Phone number' }}
+    </label>
+    <input type="text" formControlName="phone">
+    <small *ngIf="form.get('phone')?.touched && form.get('phone')?.invalid">
+      {{ langService.isArabic() ? 'مطلوب' : 'Required' }}
+    </small>
+
+    
+    <label>
+      {{ langService.isArabic() ? 'الموقع الإلكتروني' : 'Website URL' }}
+    </label>
+    <input type="text" formControlName="website">
+
+    
+    <label>
+      {{ langService.isArabic() ? 'رفع اللوجو' : 'Upload logo' }}
+    </label>
+
+    <div class="upload-box"
+         (drop)="onDrop($event)"
+         (dragover)="$event.preventDefault()"
+         (click)="fileInput.click()">
+
+      <input type="file" (change)="onFileSelect($event)" hidden #fileInput>
+
+      <img *ngIf="previewUrl" [src]="previewUrl" class="preview">
+
+      <p *ngIf="!previewUrl">
+        {{ langService.isArabic() ? 'اسحب الملف أو' : 'Drag & drop or' }}
+        <span>{{ langService.isArabic() ? 'اختر ملف' : 'Browse' }}</span>
+      </p>
+
+      <small *ngIf="fileName">{{ fileName }}</small>
+    </div>
+
+
+    <button type="submit" [disabled]="loading">
+      <span *ngIf="!loading">
+        {{ langService.isArabic() ? 'إرسال' : 'Send' }}
+      </span>
+      <span *ngIf="loading" class="spinner"></span>
+    </button>
+
+    
+    <div class="footer-link">
+      {{ langService.isArabic() ? 'لديك حساب؟' : 'Already have an account?' }}
+      <span routerLink="/login">
+        {{ langService.isArabic() ? 'تسجيل الدخول' : 'Login' }}
+      </span>
+    </div>
+
+  </div>
+</div>
+
+</form>
+
+<!-- Toast -->
+<div class="toast" [ngClass]="toastType" *ngIf="toastMessage">
+  <span class="icon">
+    {{ toastType === 'success' ? '✅' : '❌' }}
+  </span>
+  <span class="text">{{ toastMessage }}</span>
+</div>

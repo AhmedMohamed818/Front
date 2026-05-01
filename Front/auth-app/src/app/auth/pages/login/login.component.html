@@ -1,0 +1,115 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+<div class="container">
+
+  <div class="header">
+    <img src="rokie.png" class="logo">
+    <span class="lang" (click)="langService.toggle()">
+      {{ langService.isArabic() ? 'English' : 'العربي' }}
+    </span>
+  </div>
+
+  <div class="card">
+
+    <h2>
+      {{ langService.isArabic() ? 'تسجيل الدخول' : 'Log in to your Rookierise account' }}
+    </h2>
+
+    <p>
+      {{ langService.isArabic() ? 'من فضلك أدخل البريد وكلمة المرور' : 'Please enter your email and password' }}
+    </p>
+
+    <!-- GLOBAL ERROR -->
+    <div *ngIf="errorMessage" class="alert error">
+      <span class="icon">❌</span>
+      <span class="text">{{ errorMessage }}</span>
+    </div>
+
+    <!-- Email -->
+    <label>{{ langService.isArabic() ? 'البريد الإلكتروني' : 'Email' }}</label>
+    <input type="email" formControlName="email" placeholder="Email">
+
+    <small *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+      {{ langService.isArabic() ? 'بريد غير صالح' : 'Invalid Email' }}
+    </small>
+
+    <!-- Password -->
+    <label>{{ langService.isArabic() ? 'كلمة المرور' : 'Password' }}</label>
+
+    <div class="password-field">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        formControlName="password"
+        placeholder="Password"
+      >
+      <span class="toggle-password" (click)="togglePassword()">
+        {{ showPassword
+          ? (langService.isArabic() ? 'إخفاء' : 'Hide')
+          : (langService.isArabic() ? 'إظهار' : 'Show') }}
+      </span>
+    </div>
+
+    <small *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+      {{ langService.isArabic() ? 'يجب أن تكون 6 أحرف على الأقل' : 'Password must be at least 6 characters' }}
+    </small>
+
+    <span class="link">
+      {{ langService.isArabic() ? 'نسيت كلمة المرور؟' : 'Forget Password?' }}
+    </span>
+
+    <button type="submit">
+      {{ langService.isArabic() ? 'دخول' : 'Login' }}
+    </button>
+
+    <!-- EXTRA SECTION -->
+    <div class="extra-section">
+
+      <!-- Remember Me -->
+      <div class="remember">
+        <label class="switch">
+          <input type="checkbox" formControlName="rememberMe">
+          <span class="slider"></span>
+        </label>
+        <span class="remember-text">
+          {{ langService.isArabic() ? 'تذكرني' : 'Remember me' }}
+        </span>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span>{{ langService.isArabic() ? 'أو يمكنك' : 'Or you can' }}</span>
+      </div>
+
+      <!-- Social Buttons -->
+      <div class="social">
+        <button class="social-btn google" type="button">
+          <img src="google.png">
+          <span>{{ langService.isArabic() ? 'تسجيل عبر جوجل' : 'Sign in with Google' }}</span>
+        </button>
+
+        <button class="social-btn microsoft" type="button">
+          <img src="microsoft.png">
+          <span>{{ langService.isArabic() ? 'تسجيل عبر مايكروسوفت' : 'Sign in with Microsoft' }}</span>
+        </button>
+      </div>
+
+      <!-- Signup -->
+      <div class="signup-box">
+        <span>
+          {{ langService.isArabic() ? 'ليس لديك حساب؟' : "Don't have an account?" }}
+        </span>
+        <a routerLink="/register">
+          {{ langService.isArabic() ? 'إنشاء حساب' : 'Sign up' }}
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+</form>
+
+<div class="toast" [ngClass]="toastType" *ngIf="toastMessage">
+  {{ toastMessage }}
+</div>
